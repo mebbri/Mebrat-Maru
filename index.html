@@ -593,17 +593,17 @@
 <section id="feedback" class="feedback-section section-padding">
  <div class="section-heading"><p class="section-label">YOUR THOUGHTS MATTER</p><h2>Share Your <span>Feedback</span></h2>
  <p class="section-subtitle">Have a suggestion about my portfolio? I'd love to hear from you.</p></div>
- <form class="feedback-form" id="feedback-form">
+ <form class="feedback-form" id="feedback-form" action="https://formspree.io/f/xpprqdwk" method="POST">
   <div class="feedback-form-row">
-   <label>Your name <span>(optional)</span><input type="text" id="feedback-name" placeholder="Your name"></label>
-   <label>Email <span>(optional)</span><input type="email" id="feedback-email" placeholder="you@example.com"></label>
+   <label>Your name <span>(optional)</span><input type="text" id="feedback-name" name="name" placeholder="Your name"></label>
+   <label>Email <span>(optional)</span><input type="email" id="feedback-email" name="email" placeholder="you@example.com"></label>
   </div>
   <label>How would you rate this portfolio?
-   <select id="feedback-rating" required><option value="">Select a rating</option><option value="5 - Excellent">★★★★★ Excellent</option><option value="4 - Very good">★★★★☆ Very good</option><option value="3 - Good">★★★☆☆ Good</option><option value="2 - Needs improvement">★★☆☆☆ Needs improvement</option><option value="1 - Poor">★☆☆☆☆ Poor</option></select>
+   <select id="feedback-rating" name="rating" required><option value="">Select a rating</option><option value="5 - Excellent">★★★★★ Excellent</option><option value="4 - Very good">★★★★☆ Very good</option><option value="3 - Good">★★★☆☆ Good</option><option value="2 - Needs improvement">★★☆☆☆ Needs improvement</option><option value="1 - Poor">★☆☆☆☆ Poor</option></select>
   </label>
-  <label>Your feedback<textarea id="feedback-message" rows="5" required placeholder="Share your thoughts or suggestions..."></textarea></label>
+  <label>Your feedback<textarea id="feedback-message" name="message" rows="5" required placeholder="Share your thoughts or suggestions..."></textarea></label>
   <button class="feedback-submit" type="submit">Send Feedback ↗</button>
-  <p class="feedback-note" id="feedback-note">Your email app will open with your feedback ready to send. This website does not store submissions.</p>
+  <p class="feedback-note" id="feedback-note">Your feedback will be sent securely to Mebrat. Thank you for helping improve this portfolio.</p>
  </form>
 </section>
 
