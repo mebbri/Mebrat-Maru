@@ -1,54 +1,9 @@
-
-// 
-// Portfolio initialization
-document.addEventListener("DOMContentLoaded", function () {
-
-    console.log("Welcome to Mebrat's Portfolio!");
-
-    // Mobile hamburger menu
-    const menuToggle = document.getElementById("menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
-
-    if (menuToggle && navLinks) {
-
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("active");
-
-            const isOpen = navLinks.classList.contains("active");
-            menuToggle.setAttribute("aria-expanded", isOpen);
-        });
-
-        navLinks.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navLinks.classList.remove("active");
-                menuToggle.setAttribute("aria-expanded", "false");
-            });
-        });
-    }
-
-    // Back to Top button
-    const backToTop = document.getElementById("back-to-top");
-
-    if (backToTop) {
-
-        // Show button after scrolling down
-        window.addEventListener("scroll", function () {
-            if (window.scrollY > 300) {
-                backToTop.style.display = "block";
-            } else {
-                backToTop.style.display = "none";
-            }
-        });
-
-        // Smoothly return to the top
-        backToTop.addEventListener("click", function () {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        });
-    }
-
+document.addEventListener("DOMContentLoaded",function(){
+ const toggle=document.getElementById("menu-toggle"),nav=document.querySelector(".nav-links");
+ if(toggle&&nav){toggle.addEventListener("click",()=>{const open=nav.classList.toggle("active");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰";});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("active");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰";}));}
+ const top=document.getElementById("back-to-top");if(top){const update=()=>top.style.display=window.scrollY>300?"block":"none";window.addEventListener("scroll",update,{passive:true});update();top.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));}
+ const sections=document.querySelectorAll("main section[id]"),items=document.querySelectorAll(".nav-links a");
+ if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)items.forEach(a=>{const active=a.getAttribute("href")==="#"+entry.target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}),{rootMargin:"-28% 0px -62% 0px"});sections.forEach(s=>observer.observe(s));}
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){document.querySelectorAll(".project-card,.skill-card,.highlight-card,.certificate-card").forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform="perspective(900px) rotateX("+(-y*5)+"deg) rotateY("+(x*5)+"deg) translateY(-3px)";});card.addEventListener("pointerleave",()=>card.style.transform="");});}
+ const form=document.getElementById("feedback-form");if(form)form.addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("feedback-name").value.trim()||"Not provided",email=document.getElementById("feedback-email").value.trim()||"Not provided",rating=document.getElementById("feedback-rating").value,message=document.getElementById("feedback-message").value.trim();if(!rating||!message)return;const subject=encodeURIComponent("Portfolio Feedback - Mebrat"),body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nRating: "+rating+"\n\nFeedback:\n"+message);window.location.href="mailto:mebratmaru54@gmail.com?subject="+subject+"&body="+body;document.getElementById("feedback-note").textContent="Your email app should open with the feedback prepared. Press Send in your email app to submit it.";});
 });
-
-
